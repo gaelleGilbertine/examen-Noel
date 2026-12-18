@@ -3,13 +3,30 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
-/** Calculs de prix liés à R5. */
+/** Calculs de prix liés à R5 et R6. */
 final class Tarification
 {
-    /** Prix d'une nuit selon son coefficient de saison. */
+    public const COEFFICIENT_WEEK_END = 120;
+
+    /** Retourne vrai si la nuit est un vendredi ou un samedi. */
+    public static function estWeekEnd(string $nuit): bool
+    {
+        $date = Dates::lire($nuit);
+        if ($date === null) {
+            throw new \InvalidArgumentException('Date de nuit invalide.');
+        }
+
+        return in_array((int) $date->format('N'), [5, 6], true);
+    }
+
+    /** Prix d'une nuit selon ses coefficients de saison et de week-end. */
     public static function prixNuit(int $prixBase, string $nuit): int
     {
-        return intdiv($prixBase * Saison::coefficient($nuit), 100);
+        $coefficientSaison = Saison::coefficient($nuit);
+        $coefficientWeekEnd = self::estWeekEnd($nuit) ? self::COEFFICIENT_WEEK_END : 100;
+
+        // Arrondi à l'ariary le plus proche : 0,5 est arrondi vers le haut.
+        return intdiv($prixBase * $coefficientSaison * $coefficientWeekEnd + 5000, 10000);
     }
 
     /** Détail des prix pour toutes les nuits du séjour. */
