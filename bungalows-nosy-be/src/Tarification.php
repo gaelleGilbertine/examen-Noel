@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 /** Calculs de prix liés à R5 et R6. */
 final class Tarification
 {
@@ -51,5 +53,38 @@ final class Tarification
     public static function taxeSejour(int $adultes, int $nombreNuits): int
     {
         return $adultes * min($nombreNuits, 7) * self::TAXE_ADULTE_PAR_NUIT;
+    }
+
+    /** Compte les séjours confirmés dont le départ est terminé. */
+    public static function nombreSejoursTermines(PDO $db, string $email, string $jour): int
+    {
+        $st = $db->prepare(
+            "SELECT COUNT(*) FROM reservation
+             WHERE statut = 'CONFIRMEE'
+               AND UPPER(TRIM(email)) = UPPER(TRIM(:email))
+               AND depart <= :jour"
+        );
+        $st->execute(['email' => $email, 'jour' => $jour]);
+
+        return (int) $st->fetchColumn();
+    }
+
+    /** Retourne le pourcentage de remise fidélité applicable. */
+    public static function pourcentageFidelite(int $sejoursTermines, array $nuits): int
+    {
+        foreach ($nuits as $nuit) {
+            if (Saison::estHaute($nuit)) {
+                return 0;
+            }
+        }
+
+        if ($sejoursTermines >= 5) {
+            return 8;
+        }
+        if ($sejoursTermines >= 2) {
+            return 5;
+        }
+
+        return 0;
     }
 }

@@ -93,6 +93,9 @@ Flight::route('POST /devis', function (): void {
 
     $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
     $nombreNuits = count($detail);
+    $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+    $sejoursTermines = Tarification::nombreSejoursTermines($db, $d['email'], $jour);
+    $pourcentageFidelite = Tarification::pourcentageFidelite($sejoursTermines, $nuits);
     page([
         'saisie' => $d,
         'resultat' => [
@@ -100,6 +103,7 @@ Flight::route('POST /devis', function (): void {
                 ['Nombre de nuits', $nombreNuits . ' nuit(s)'],
                 ['Sous-total', Tarification::sousTotal($detail)],
                 ['Taxe de séjour', Tarification::taxeSejour($d['adultes'], $nombreNuits)],
+                ['Remise fidélité', $pourcentageFidelite > 0 ? $pourcentageFidelite . ' %' : 'Aucune'],
             ],
             'detail' => $detail,
             'reservable' => false,
