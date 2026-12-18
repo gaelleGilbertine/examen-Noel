@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 use Bungalows\ValidationDemande;
 
@@ -73,10 +74,10 @@ Flight::route('POST /devis', function (): void {
     }
 
     // Capacité du bungalow (null s'il n'existe pas).
-    $st = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $st = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
     $st->execute([$d['id_bungalow']]);
-    $capacite = $st->fetchColumn();
-    $capacite = $capacite === false ? null : (int) $capacite;
+    $bungalow = $st->fetch();
+    $capacite = $bungalow === false ? null : (int) $bungalow['capacite'];
 
     $erreurs = (new Validation())->erreurs($d, $jour, $capacite);
 
@@ -89,7 +90,19 @@ Flight::route('POST /devis', function (): void {
         page(['saisie' => $d, 'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false]]);
         return;
     }
-    page(['saisie' => $d, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+
+    $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
+    page([
+        'saisie' => $d,
+        'resultat' => [
+            'lignes' => [
+                ['Nombre de nuits', count($detail) . ' nuit(s)'],
+                ['Sous-total', Tarification::sousTotal($detail)],
+            ],
+            'detail' => $detail,
+            'reservable' => false,
+        ],
+    ]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
