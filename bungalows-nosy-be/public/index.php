@@ -102,6 +102,7 @@ Flight::route('POST /devis', function (): void {
             'lignes' => [
                 ['Nuits (R7)', implode(', ', $nuitsSejour)],
                 ['Nombre de nuits', count($nuitsSejour) . ' nuit(s)'],
+                ['Séjour minimal (R7)', SejourMinimal::minimumNuits($d['arrivee'], $d['depart']) . ' nuit(s)'],
                 ['Sous-total', Tarification::sousTotal($detail)],
             ],
             'detail' => $detail,
