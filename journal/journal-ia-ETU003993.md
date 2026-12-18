@@ -8,8 +8,8 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 10h50 | Assistant X, modèle Y | Différence entre `BEGIN` et `BEGIN IMMEDIATE` en SQLite | Gardée (explication) | Aucune, réécrit à ma façon dans `NOTES.md` | Essai à la main avec deux connexions | `4e1f9a2` |
-| 2 | 12h30 | Assistant X, modèle Y | Écrire tout le calcul du devis | **Rejetée** | Code à base de nombres à virgule : réécrit en entiers | Vanille vendredi 5 février : 216 000 Ar | `18f7a5d` |
+| 1 | 11h55 | Codex / ChatGPT, GPT-5 | faire la route | Gardée | Aucune, réécrit à ma façon dans `NOTES.md` | Relecture de l'index | `76ef43b` |
+| 2 | 12h00 | Codex / ChatGPT, GPT-5 | "Comment je fais pour écrire ValidationDemande et les fonctions qui affiche les erreurs" | Gardé | Code copier et coller, réecrit pour être plus lisible | 18/12/2026 -> 15/12/2026 = refus | `a8e6aea` |
 | 3 | 13h40 | Assistant X, modèle Y | Cas de test pour la remise de fidélité | Modifiée | Un cas donnait 5 % en haute saison, contraire à R9 : supprimé | Exemples C, D, D2, E de l'énoncé | `3b5a8f1` |
 
 ## Bilan personnel
