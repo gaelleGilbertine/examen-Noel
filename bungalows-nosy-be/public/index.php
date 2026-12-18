@@ -5,7 +5,10 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\SejourMinimal;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 use Bungalows\ValidationDemande;
 
@@ -73,23 +76,57 @@ Flight::route('POST /devis', function (): void {
     }
 
     // Capacité du bungalow (null s'il n'existe pas).
-    $st = $db->prepare('SELECT capacite FROM bungalow WHERE id = ?');
+    $st = $db->prepare('SELECT capacite, prix_base FROM bungalow WHERE id = ?');
     $st->execute([$d['id_bungalow']]);
-    $capacite = $st->fetchColumn();
-    $capacite = $capacite === false ? null : (int) $capacite;
+    $bungalow = $st->fetch();
+    $capacite = $bungalow === false ? null : (int) $bungalow['capacite'];
 
     $erreurs = (new Validation())->erreurs($d, $jour, $capacite);
 
-    // La disponibilité n'est contrôlée que si la demande est valide.
-    if (!$erreurs && !(new Disponibilite($db))->estLibre($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
-        $erreurs[] = 'Bungalow occupé sur cette période.';
+    // R2 et R7 ne sont contrôlés que si la demande est valide,
+    // mais leurs refus peuvent s'afficher ensemble.
+    if (!$erreurs) {
+        if (!(new Disponibilite($db))->estLibre($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+            $erreurs[] = 'Bungalow occupé sur cette période.';
+        }
+
+        $erreurR7 = SejourMinimal::erreur($d['arrivee'], $d['depart']);
+        if ($erreurR7 !== null) {
+            $erreurs[] = $erreurR7;
+        }
     }
 
     if ($erreurs) {
         page(['saisie' => $d, 'resultat' => ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false]]);
         return;
     }
-    page(['saisie' => $d, 'message' => ['type' => 'ok', 'texte' => 'Demande acceptable.']]);
+
+    // Étapes 1 et 4 de R7 : on liste les nuits et on n'atteint le calcul du devis
+    // que si R1/R3/R4 puis R2/R7 sont tous passés (voir les retours plus haut).
+    $nuitsSejour = SejourMinimal::nuits($d['arrivee'], $d['depart']);
+
+    // Étape 4 : R5/R6/R8… ne sont calculés qu'ici, après le contrôle R7.
+    $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
+    $nombreNuits = count($detail);
+    $nuits = Dates::nuits($d['arrivee'], $d['depart']);
+    $sejoursTermines = Tarification::nombreSejoursTermines($db, $d['email'], $jour);
+    $pourcentageFidelite = Tarification::pourcentageFidelite($sejoursTermines, $nuits);
+
+    page([
+        'saisie' => $d,
+        'resultat' => [
+            'lignes' => [
+                ['Nuits (R7)', implode(', ', $nuitsSejour)],
+                ['Nombre de nuits', count($nuitsSejour) . ' nuit(s)'],
+                ['Séjour minimal (R7)', SejourMinimal::minimumNuits($d['arrivee'], $d['depart']) . ' nuit(s)'],
+                ['Sous-total', Tarification::sousTotal($detail)],
+                ['Taxe de séjour', Tarification::taxeSejour($d['adultes'], $nombreNuits)],
+                ['Remise fidélité', $pourcentageFidelite > 0 ? $pourcentageFidelite . ' %' : 'Aucune'],
+            ],
+            'detail' => $detail,
+            'reservable' => false,
+        ],
+    ]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
