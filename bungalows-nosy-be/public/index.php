@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Disponibilite;
+use Bungalows\SejourMinimal;
 use Bungalows\Tarification;
 use Bungalows\Validation;
 use Bungalows\ValidationDemande;
@@ -82,9 +83,17 @@ Flight::route('POST /devis', function (): void {
 
     $erreurs = (new Validation())->erreurs($d, $jour, $capacite);
 
-    // La disponibilité n'est contrôlée que si la demande est valide.
-    if (!$erreurs && !(new Disponibilite($db))->estLibre($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
-        $erreurs[] = 'Bungalow occupé sur cette période.';
+    // R2 et R7 ne sont contrôlés que si la demande est valide,
+    // mais leurs refus peuvent s'afficher ensemble.
+    if (!$erreurs) {
+        if (!(new Disponibilite($db))->estLibre($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+            $erreurs[] = 'Bungalow occupé sur cette période.';
+        }
+
+        $erreurR7 = SejourMinimal::erreur($d['arrivee'], $d['depart']);
+        if ($erreurR7 !== null) {
+            $erreurs[] = $erreurR7;
+        }
     }
 
     if ($erreurs) {
@@ -92,6 +101,11 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    // Étapes 1 et 4 de R7 : on liste les nuits et on n'atteint le calcul du devis
+    // que si R1/R3/R4 puis R2/R7 sont tous passés (voir les retours plus haut).
+    $nuitsSejour = SejourMinimal::nuits($d['arrivee'], $d['depart']);
+
+    // Étape 4 : R5/R6/R8… ne sont calculés qu'ici, après le contrôle R7.
     $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
     $nombreNuits = count($detail);
     $nuits = Dates::nuits($d['arrivee'], $d['depart']);
@@ -102,7 +116,13 @@ Flight::route('POST /devis', function (): void {
         'saisie' => $d,
         'resultat' => [
             'lignes' => [
+<<<<<<< HEAD
                 ['Nombre de nuits', $nombreNuits . ' nuit(s)'],
+=======
+                ['Nuits (R7)', implode(', ', $nuitsSejour)],
+                ['Nombre de nuits', count($nuitsSejour) . ' nuit(s)'],
+                ['Séjour minimal (R7)', SejourMinimal::minimumNuits($d['arrivee'], $d['depart']) . ' nuit(s)'],
+>>>>>>> gaelle
                 ['Sous-total', Tarification::sousTotal($detail)],
                 ['Taxe de séjour', Tarification::taxeSejour($d['adultes'], $nombreNuits)],
                 ['Remise fidélité', $pourcentageFidelite > 0 ? $pourcentageFidelite . ' %' : 'Aucune'],
