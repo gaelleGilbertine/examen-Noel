@@ -21,7 +21,7 @@ final class Validation
 
         $erreurs = [];
 
-        if ($d['arrivee'] < $jour) {
+    /*    if ($d['arrivee'] < $jour) {
             $erreurs[] = "L'arrivée ne peut pas être dans le passé.";
         }
         $departApres = $d['depart'] > $d['arrivee'];
@@ -34,7 +34,7 @@ final class Validation
         if ($d['adultes'] < 1) {
             $erreurs[] = 'Il faut au moins un adulte.';
         }
-
+    */
         $places = $d['adultes'] + intdiv($d['enfants'] + 1, 2);
         if ($places > $capacite) {
             $erreurs[] = "Capacité dépassée : $places places nécessaires pour $capacite.";
