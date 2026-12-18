@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel (exemple rempli)
 
 **Nom et prénom :** RANTSOAVINA Tolotranasandratra Santatra Sarobidy
-**Numéro étudiant :** ETU003993
-**Binôme avec :** RAHARIMIRANTY Gaelle Gilbertine Ben Ybe (ETU004144)
+**Numéro étudiant :** ETU3993
+**Binôme avec :** RAHARIMIRANTY Gaelle Gilbertine Ben Ybe (ETU4144)
 
 ## Journal
 
