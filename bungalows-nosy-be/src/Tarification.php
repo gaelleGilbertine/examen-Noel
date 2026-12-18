@@ -55,7 +55,7 @@ final class Tarification
         return $adultes * min($nombreNuits, 7) * self::TAXE_ADULTE_PAR_NUIT;
     }
 
-    /* Compte les séjours confirmés dont le départ est terminé. 
+    /* Compte les séjours confirmés dont le départ est terminé. */
     public static function nombreSejoursTermines(PDO $db, string $email, string $jour): int
     {
         $st = $db->prepare(
@@ -69,7 +69,7 @@ final class Tarification
         return (int) $st->fetchColumn();
     }
 
-    /** Retourne le pourcentage de remise fidélité applicable. 
+    /* Retourne le pourcentage de remise fidélité applicable. */
     public static function pourcentageFidelite(int $sejoursTermines, array $nuits): int
     {
         foreach ($nuits as $nuit) {
@@ -86,5 +86,5 @@ final class Tarification
         }
 
         return 0;
-    }*/
+    }
 }
