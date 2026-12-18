@@ -23,13 +23,13 @@
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `fb83e2b` | "J'ai déjà ajouter le Post /devis, n'en fait pas pour éviter les conflits" | `76ef43b`  |
-| 2 | `fb83e2b` | | `e2bd680`  |
+| 1 | `fb83e2b` | "J'ai déjà ajouter le Post /devis, n'en fait pas pour éviter les conflits" | `76ef43b`  | Conflits corriger dans index
+| 2 | `cc5047e` | | `e2bd680`  |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
 | 1 | `niveau-1` | `39f9d6d`|
-| 2 | `niveau-2` | ``|
+| 2 | `niveau-2` | `1217f9d`|
 | 3 | | |
