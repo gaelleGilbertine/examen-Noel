@@ -1,0 +1,28 @@
+# Journal de bord individuel (exemple rempli)
+
+**Nom et prénom :** RAHARIMIRANTY Gaelle Gilbertine Ben Ybe
+**Numéro étudiant :** ETU004144
+**Binôme avec :** RANTSOAVINA Tolotranasandratra Santatra Sarobidy (ETU3993)
+
+## Journal
+
+| N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
+|---|---|---|---|---|---|---|
+| 1 | 18/12 12h15 | 1 | Tableau de cheveauchement | `22ed07e` | simple deduction a vue d'oeil |  |
+| 2 | 18/12 11h37 | 1 | Question 1 | `f09b21f` | passer les 4 cas au condition unique| |
+| 3 | 18/12 13h26 | 1 | Route `POST /devis`, affichage des refus + R2 + R3 | `fb83e2b` | 15 essais du niveau 1 |  |
+
+## Relectures croisées
+
+| Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
+|---|---|---|---|
+| 1 | `b73c0d8` | La requête compte deux fois les fermetures qui touchent une réservation | `7d8e3f4` |
+| 2 | `3b5a8f1` | Le pourcentage de fidélité est écrit en dur à deux endroits | `f6e07c3` |
+
+## Étiquettes de fin de niveau posées par moi
+
+| Niveau | Étiquette Git | Hash |
+|---|---|---|
+| 1 | `niveau-1` | `2a6b9c0` |
+| 2 | | |
+| 3 | | |
