@@ -34,4 +34,28 @@ final class ValidationDemande
 
         return $erreurs;
     }
+
+    /**
+     * Contrôle R4 : au moins un adulte et 30 nuits au maximum.
+     *
+     * Cette méthode est appelée seulement après la validation R1.
+     *
+     * @param array{arrivee:string, depart:string, adultes:int} $demande
+     * @return list<string>
+     */
+    public static function erreursR4(array $demande): array
+    {
+        $erreurs = [];
+        $nuits = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+
+        if ($nuits > 30) {
+            $erreurs[] = 'Le séjour ne peut pas dépasser 30 nuits.';
+        }
+
+        if ($demande['adultes'] < 1) {
+            $erreurs[] = 'Le séjour doit comprendre au moins un adulte.';
+        }
+
+        return $erreurs;
+    }
 }

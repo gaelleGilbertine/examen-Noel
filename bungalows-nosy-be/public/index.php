@@ -57,6 +57,10 @@ Flight::route('POST /devis', function (): void {
     $saisie = demande();
     $erreurs = ValidationDemande::erreursR1($saisie, jourDuFormulaire());
 
+    if ($erreurs === []) {
+        $erreurs = ValidationDemande::erreursR4($saisie);
+    }
+
     if ($erreurs !== []) {
         page([
             'saisie' => $saisie,
