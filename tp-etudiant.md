@@ -172,6 +172,8 @@ Avant de coder, complétez ce tableau à la main :
 | 10 → 12 janvier | 10 → 12 janvier |oui|
 
 **Question 1.** Quelle condition unique, avec deux comparaisons, couvre les quatre cas ? Un dessin de deux segments sur une droite aide beaucoup.
+=> la condition unique est arrivee_A < depart_B et depart_A > arrivee_B
+
 
 ## Jeux d'essai
 
