@@ -116,13 +116,9 @@ Flight::route('POST /devis', function (): void {
         'saisie' => $d,
         'resultat' => [
             'lignes' => [
-<<<<<<< HEAD
-                ['Nombre de nuits', $nombreNuits . ' nuit(s)'],
-=======
                 ['Nuits (R7)', implode(', ', $nuitsSejour)],
                 ['Nombre de nuits', count($nuitsSejour) . ' nuit(s)'],
                 ['Séjour minimal (R7)', SejourMinimal::minimumNuits($d['arrivee'], $d['depart']) . ' nuit(s)'],
->>>>>>> gaelle
                 ['Sous-total', Tarification::sousTotal($detail)],
                 ['Taxe de séjour', Tarification::taxeSejour($d['adultes'], $nombreNuits)],
                 ['Remise fidélité', $pourcentageFidelite > 0 ? $pourcentageFidelite . ' %' : 'Aucune'],
