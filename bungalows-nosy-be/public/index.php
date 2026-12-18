@@ -100,9 +100,11 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
-    // Étape 1 de R7 : on liste les nuits du séjour avant tout calcul de prix.
+    // Étapes 1 et 4 de R7 : on liste les nuits et on n'atteint le calcul du devis
+    // que si R1/R3/R4 puis R2/R7 sont tous passés (voir les retours plus haut).
     $nuitsSejour = SejourMinimal::nuits($d['arrivee'], $d['depart']);
 
+    // Étape 4 : R5/R6/R8… ne sont calculés qu'ici, après le contrôle R7.
     $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
     page([
         'saisie' => $d,
