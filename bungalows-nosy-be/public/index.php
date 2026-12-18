@@ -92,12 +92,14 @@ Flight::route('POST /devis', function (): void {
     }
 
     $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
+    $nombreNuits = count($detail);
     page([
         'saisie' => $d,
         'resultat' => [
             'lignes' => [
-                ['Nombre de nuits', count($detail) . ' nuit(s)'],
+                ['Nombre de nuits', $nombreNuits . ' nuit(s)'],
                 ['Sous-total', Tarification::sousTotal($detail)],
+                ['Taxe de séjour', Tarification::taxeSejour($d['adultes'], $nombreNuits)],
             ],
             'detail' => $detail,
             'reservable' => false,

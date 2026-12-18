@@ -7,6 +7,7 @@ namespace Bungalows;
 final class Tarification
 {
     public const COEFFICIENT_WEEK_END = 120;
+    public const TAXE_ADULTE_PAR_NUIT = 2000;
 
     /** Retourne vrai si la nuit est un vendredi ou un samedi. */
     public static function estWeekEnd(string $nuit): bool
@@ -44,5 +45,11 @@ final class Tarification
     public static function sousTotal(array $detail): int
     {
         return array_sum(array_column($detail, 1));
+    }
+
+    /** Taxe de séjour sur les sept premières nuits, enfants exonérés. */
+    public static function taxeSejour(int $adultes, int $nombreNuits): int
+    {
+        return $adultes * min($nombreNuits, 7) * self::TAXE_ADULTE_PAR_NUIT;
     }
 }
