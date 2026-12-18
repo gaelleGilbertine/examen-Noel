@@ -5,7 +5,7 @@ namespace Bungalows;
 
 use InvalidArgumentException;
 
-/** Règle R7 : séjour minimal (étape 1 : liste des nuits, étape 2 : minimum requis). */
+/** Règle R7 : séjour minimal (étapes 1 à 3 : nuits, minimum, refus). */
 final class SejourMinimal
 {
     /**
@@ -44,6 +44,22 @@ final class SejourMinimal
         }
 
         return $minimum;
+    }
+
+    /**
+     * Étape 3 : texte de refus si le séjour est plus court que le minimum R7.
+     * Retourne null quand le séjour est conforme.
+     */
+    public static function erreur(string $arrivee, string $depart): ?string
+    {
+        $nuits = self::nombreNuits($arrivee, $depart);
+        $minimum = self::minimumNuits($arrivee, $depart);
+
+        if ($nuits >= $minimum) {
+            return null;
+        }
+
+        return sprintf('Séjour trop court : %d nuit(s) minimum (R7).', $minimum);
     }
 
     /** Vrai si la nuit est comprise entre le 24 décembre et le 1er janvier (inclus). */

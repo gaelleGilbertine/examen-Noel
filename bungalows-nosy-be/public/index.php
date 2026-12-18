@@ -82,9 +82,17 @@ Flight::route('POST /devis', function (): void {
 
     $erreurs = (new Validation())->erreurs($d, $jour, $capacite);
 
-    // La disponibilité n'est contrôlée que si la demande est valide.
-    if (!$erreurs && !(new Disponibilite($db))->estLibre($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
-        $erreurs[] = 'Bungalow occupé sur cette période.';
+    // R2 et R7 ne sont contrôlés que si la demande est valide,
+    // mais leurs refus peuvent s'afficher ensemble.
+    if (!$erreurs) {
+        if (!(new Disponibilite($db))->estLibre($d['id_bungalow'], $d['arrivee'], $d['depart'])) {
+            $erreurs[] = 'Bungalow occupé sur cette période.';
+        }
+
+        $erreurR7 = SejourMinimal::erreur($d['arrivee'], $d['depart']);
+        if ($erreurR7 !== null) {
+            $erreurs[] = $erreurR7;
+        }
     }
 
     if ($erreurs) {
