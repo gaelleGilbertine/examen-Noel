@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\SejourMinimal;
 use Bungalows\Tarification;
 use Bungalows\Validation;
 use Bungalows\ValidationDemande;
@@ -91,12 +92,16 @@ Flight::route('POST /devis', function (): void {
         return;
     }
 
+    // Étape 1 de R7 : on liste les nuits du séjour avant tout calcul de prix.
+    $nuitsSejour = SejourMinimal::nuits($d['arrivee'], $d['depart']);
+
     $detail = Tarification::detailNuits((int) $bungalow['prix_base'], $d['arrivee'], $d['depart']);
     page([
         'saisie' => $d,
         'resultat' => [
             'lignes' => [
-                ['Nombre de nuits', count($detail) . ' nuit(s)'],
+                ['Nuits (R7)', implode(', ', $nuitsSejour)],
+                ['Nombre de nuits', count($nuitsSejour) . ' nuit(s)'],
                 ['Sous-total', Tarification::sousTotal($detail)],
             ],
             'detail' => $detail,

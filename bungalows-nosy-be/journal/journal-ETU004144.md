@@ -11,6 +11,8 @@
 | 1 | 18/12 12h15 | 1 | Tableau de cheveauchement | `22ed07e` | simple deduction a vue d'oeil |  |
 | 2 | 18/12 11h37 | 1 | Question 1 | `f09b21f` | passer les 4 cas au condition unique| |
 | 3 | 18/12 13h26 | 1 | Route `POST /devis`, affichage des refus + R2 + R3 | `fb83e2b` | 15 essais du niveau 1 |  |
+| 4 | 18/12  15h30 | 2 | lister les nuits | | Le jeu d’essai vérifié est le séjour 2027-12-24 → 2027-12-27, qui retourne les nuits 2027-12-24, 2027-12-25, 2027-12-26, soit 3 nuits | |
+| 5 | 
 
 ## Relectures croisées
 
