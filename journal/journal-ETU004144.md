@@ -9,8 +9,8 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 1 | 18/12 12h15 | 1 | Tableau de cheveauchement | `22ed07e` | simple deduction a vue d'oeil |  |
-| 2 | 18/12 11h37 | 1 | Question 1 | `c05a7b1` | passer les 4 cas au condition unique| |
-| 3 | 18/12 12h05 | 1 | Route `POST /devis`, affichage des refus | `2a6b9c0` | 15 essais du niveau 1 | Tous réussis sauf la date invalide, testée avec `curl` |
+| 2 | 18/12 11h37 | 1 | Question 1 | `f09b21f` | passer les 4 cas au condition unique| |
+| 3 | 18/12 13h26 | 1 | Route `POST /devis`, affichage des refus + R2 | `2a6b9c0` | 15 essais du niveau 1 |  |
 | 4 | 18/12 12h20 | 2 | Saison de chaque nuit (R5) | `e90d41b` | 1er mai, 14 juillet, 15 décembre | Haute saison de fin d'année : `ou`, pas `et` |
 | 5 | 18/12 12h50 | 2 | Prix d'une nuit, week-end, arrondi entier (R6) | `18f7a5d` | Vanille vendredi 5 février : 216 000 | Calcul en entiers, plus de `float` |
 
